@@ -135,6 +135,15 @@ and lets you download the full results as CSV.
 
 ---
 
+## Results (`python3 Model.py`, Random Forest, `random_state=42`)
+
+| Measure | Value |
+|---|---|
+| Accuracy when always guessing "stays" | 0.834 |
+| 5-fold cross-validation accuracy | 0.985 (std 0.003) |
+| 5-fold cross-validation F1 (leavers) | 0.953 (std 0.010) |
+| 20% hold-out: precision / recall / F1 | 0.989 / 0.925 / 0.956 |
+
 ## Model comparison
 
 The notebook evaluates four algorithms on the same preprocessing pipeline; Random Forest was
@@ -164,6 +173,3 @@ This app is a solid working prototype, but a few things are worth knowing:
 - **Column name quirk.** The raw CSV header is `Departments ` (capitalized, trailing space);
   both `Model.py` and `App.py` rename it to `departments` — keep this in sync if the schema
   changes.
-- **Filesystem case-sensitivity.** `Model.py` reads `HR_dataset2.csv` (lowercase `d`) while the
-  file in the repo is `HR_Dataset2.csv`. This only works on case-insensitive filesystems
-  (default macOS/Windows) and will fail on case-sensitive ones (most Linux/CI environments).
